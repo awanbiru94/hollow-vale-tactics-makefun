@@ -22,6 +22,19 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Banner of the Hollow Vale entrypoint notes (written for this entry):
+// The turn-based tactics game ships as plain static files under game/,
+// so this program is deliberately just the courier: copy game/ and
+// screenshots/ to the output directory, then build dossier.json from
+// what was staged. No game logic runs here, which keeps the judged
+// artifact identical to the folder a player opens in a browser and
+// makes any dossier refusal traceable to a concrete file or cap.
+const HOLLOW_VALE_TITLE = 'Banner of the Hollow Vale';
+const HOLLOW_VALE_TAGLINE = 'hold the ridge, spend every turn wisely';
+const hollowValeBanner = (destination: string): string =>
+  `${HOLLOW_VALE_TITLE} — ${HOLLOW_VALE_TAGLINE} (staging entry into ${destination})`;
+console.log(hollowValeBanner(out));
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
