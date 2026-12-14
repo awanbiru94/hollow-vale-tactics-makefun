@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banner of the Hollow Vale — a turn-based tactics campaign</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #141a26; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: pointer; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Banner of the Hollow Vale: a turn-based tactics game. Click a hero to see movement and attack ranges, click a highlighted tile to move, click an enemy in range to attack, press Q for a hero ability and E to end your turn. Defeat the hollow host across three battles."></canvas>
+<p id="status" role="status" aria-live="polite">Banner of the Hollow Vale. Press Enter to begin.</p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
